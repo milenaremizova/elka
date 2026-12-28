@@ -39,6 +39,18 @@ describe('TelegramClient', () => {
     await assert.rejects(client.isSubscribed(1), TelegramError);
   });
 
+  it('если запрос завис, пробует ещё раз', async () => {
+    let calls = 0;
+    const client = new TelegramClient('https://api', 'token', '@channel', async () => {
+      calls += 1;
+      if (calls < 3) throw new Error('timeout');
+      return new Response(JSON.stringify({ ok: true, result: { status: 'member' } }));
+    });
+
+    assert.equal(await client.isSubscribed(1), true);
+    assert.equal(calls, 3);
+  });
+
   it('если сеть упала, не показывает токен', async () => {
     const client = new TelegramClient('https://api', 'секрет', '@channel', async () => {
       throw new Error('fetch https://api/botсекрет/getChatMember failed');

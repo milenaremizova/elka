@@ -1,0 +1,33 @@
+# Ёлка и Caddy перед ней: Caddy сам получает и обновляет сертификат для HTTPS
+services:
+  elka:
+    build:
+      context: .
+      args:
+        # адреса публичные, берутся из файла .env рядом с этим
+        VITE_APP_URL: ${VITE_APP_URL:?впиши VITE_APP_URL в .env}
+        VITE_CHANNEL_URL: ${VITE_CHANNEL_URL:?впиши VITE_CHANNEL_URL в .env}
+    env_file: server/.env
+    environment:
+      PORT: 8080
+      TRUST_PROXY: 1
+    volumes:
+      - elka-data:/data
+      - ./server/data/prizes.json:/data/prizes.json:ro
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      - elka
+    restart: unless-stopped
+
+volumes:
+  elka-data:
+  caddy-data:

@@ -1,6 +1,8 @@
 import type { SubscriptionChecker } from './SubscriptionChecker.ts';
 
-const TIMEOUT_MS = 5000;
+// с российских серверов часть запросов к Telegram зависает: ждём недолго и пробуем ещё раз
+const TIMEOUT_MS = 2000;
+const ATTEMPTS = 5;
 // так Telegram отвечает про тех, кого в канале никогда не было
 const NOT_A_MEMBER = /user not found|member not found|PARTICIPANT_ID_INVALID|USER_ID_INVALID/i;
 
@@ -42,17 +44,20 @@ export class TelegramClient implements SubscriptionChecker {
   }
 
   private async request(userId: number): Promise<ChatMemberResponse> {
-    try {
-      const resp = await this.fetchFn(this.url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: this.channelId, user_id: userId }),
-        signal: AbortSignal.timeout(TIMEOUT_MS),
-      });
-      return (await resp.json()) as ChatMemberResponse;
-    } catch {
-      // текст исходной ошибки не показываем: в адресе запроса лежит токен бота
-      throw new TelegramError('Telegram API не отвечает');
+    for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+      try {
+        const resp = await this.fetchFn(this.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: this.channelId, user_id: userId }),
+          signal: AbortSignal.timeout(TIMEOUT_MS),
+        });
+        return (await resp.json()) as ChatMemberResponse;
+      } catch {
+        // саму ошибку не показываем: в адресе запроса лежит токен бота
+        console.error(`Telegram API не ответил, попытка ${attempt} из ${ATTEMPTS}`);
+      }
     }
+    throw new TelegramError('Telegram API не отвечает');
   }
 }

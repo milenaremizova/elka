@@ -1,0 +1,3 @@
+elka.shortlisttap.ru {
+	reverse_proxy elka:8080
+}
