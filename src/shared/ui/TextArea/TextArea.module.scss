@@ -19,6 +19,8 @@
   border-radius: 0;
   background: var(--color-bg-input);
   color: var(--color-text-primary);
+  // без этого в тёмной теме телефона курсор белый на белом
+  caret-color: var(--color-text-primary);
   font: inherit;
   resize: none;
 
