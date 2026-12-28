@@ -1,0 +1,48 @@
+// Пиксельная рамка: углы получаются срезанными, как у спрайтов.
+@mixin pixel-frame($light, $shade) {
+  box-shadow:
+    0 calc(-1 * var(--pixel)) 0 var(--color-border),
+    0 var(--pixel) 0 var(--color-border),
+    calc(-1 * var(--pixel)) 0 0 var(--color-border),
+    var(--pixel) 0 0 var(--color-border),
+    inset 0 var(--pixel) 0 $light,
+    inset 0 -6px 0 $shade;
+}
+
+// Тонкая рамка в полпикселя: поля и карточки игрушек.
+@mixin thin-frame($color, $width: 2px) {
+  box-shadow:
+    0 calc(-1 * $width) 0 $color,
+    0 $width 0 $color,
+    calc(-1 * $width) 0 0 $color,
+    $width 0 0 $color;
+}
+
+// Картинка увеличивается квадратиками, без размытия.
+@mixin pixelated {
+  display: block;
+  image-rendering: pixelated;
+}
+
+@mixin screen {
+  position: relative;
+  // сцена с z-index: -1 остаётся внутри страницы, иначе касания по ней достаются body
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--screen-width);
+  min-height: var(--screen-height);
+  margin: 0 auto;
+  padding: calc(var(--space-5) + env(safe-area-inset-top)) var(--space-5)
+    calc(var(--space-5) + env(safe-area-inset-bottom));
+}
+
+// Страница лежит поверх сцены: пустые места пропускают касания к шарам и таксе.
+@mixin scene-behind {
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}

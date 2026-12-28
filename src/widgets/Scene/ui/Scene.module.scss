@@ -1,0 +1,16 @@
+.scene {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  max-width: var(--screen-width);
+  height: var(--screen-height);
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.canvas {
+  @include pixelated;
+
+  // палец двигает шары, а не страницу
+  touch-action: none;
+}

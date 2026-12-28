@@ -1,0 +1,39 @@
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.name {
+  color: var(--color-text-accent);
+}
+
+.toys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.toy {
+  @include thin-frame(var(--color-border-muted));
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 78px;
+  padding: 0;
+  border: none;
+  background: var(--color-bg-input);
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    @include thin-frame(var(--color-border-selected), 4px);
+
+    background: var(--color-bg-selected);
+  }
+}

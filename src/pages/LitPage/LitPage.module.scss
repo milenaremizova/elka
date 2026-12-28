@@ -1,0 +1,20 @@
+.page {
+  @include screen;
+  @include scene-behind;
+}
+
+.result {
+  margin-top: auto;
+}
+
+.waiting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.spinner {
+  border-color: var(--color-border-muted);
+  border-top-color: var(--color-border-selected);
+}

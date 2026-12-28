@@ -1,0 +1,34 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.input {
+  @include thin-frame(var(--color-border));
+
+  width: 100%;
+  height: 92px;
+  padding: 10px;
+  border: none;
+  border-radius: 0;
+  background: var(--color-bg-input);
+  color: var(--color-text-primary);
+  font: inherit;
+  resize: none;
+
+  &::placeholder {
+    color: var(--color-text-secondary);
+  }
+}
+
+.counter {
+  align-self: flex-end;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}

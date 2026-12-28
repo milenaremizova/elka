@@ -1,0 +1,80 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  text-align: center;
+}
+
+.toy {
+  transform-origin: 50% 0;
+  animation: sway 3.2s ease-in-out infinite;
+}
+
+// высота с запасом: стрелки не прыгают, когда пожелания разной длины
+.text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 190px;
+}
+
+.wish {
+  font-size: 20px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.author {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 var(--space-1) var(--space-1);
+}
+
+.arrow {
+  width: 52px;
+  font-size: 22px;
+}
+
+.count {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@media (max-height: 640px) {
+  .toy {
+    width: 100px;
+    height: 124px;
+  }
+
+  .text {
+    min-height: 160px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toy {
+    animation: none;
+  }
+}

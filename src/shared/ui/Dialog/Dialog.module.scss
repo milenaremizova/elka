@@ -1,0 +1,51 @@
+.dialog {
+  width: calc(100% - 48px);
+  max-width: 342px;
+  max-height: none;
+  padding: var(--space-1);
+  border: none;
+  background: transparent;
+  overflow: visible;
+  animation: appear 0.2s ease-out;
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &::backdrop {
+    background: rgb(8 16 42 / 72%);
+  }
+}
+
+.panel {
+  max-height: calc(var(--screen-height) - 32px);
+  overflow-y: auto;
+}
+
+.close {
+  position: absolute;
+  z-index: 1;
+  top: 34px;
+  right: var(--space-2);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog {
+    animation: none;
+  }
+}

@@ -1,0 +1,12 @@
+.page {
+  @include screen;
+
+  gap: var(--space-5);
+  padding-top: var(--space-2);
+}
+
+.back {
+  align-self: flex-start;
+  margin: 0 0 -20px -8px;
+  text-decoration: none;
+}

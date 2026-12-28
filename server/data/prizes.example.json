@@ -1,0 +1,12 @@
+[
+  { "title": "сертификат в Золотое Яблоко", "secret": "КОД-СЕРТИФИКАТА" },
+  { "title": "подписка на Boosty", "secret": "https://boosty.to/ссылка-на-подарок" },
+  { "title": "обои с таксой на телефон", "secret": "https://example.com/wallpaper" },
+  { "title": "стикерпак с таксой", "secret": "https://t.me/addstickers/имя_набора" },
+  { "title": "календарь на 2027 год", "secret": "https://example.com/calendar" },
+  { "title": "планер «12 недель»", "secret": "https://example.com/planner" },
+  { "title": "схема для вышивки с таксой", "secret": "https://example.com/pattern" },
+  { "title": "новогодний набор на вечер", "secret": "https://example.com/evening" },
+  { "title": "приз 9", "secret": "КОД-9" },
+  { "title": "приз 10", "secret": "КОД-10" }
+]

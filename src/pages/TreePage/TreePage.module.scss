@@ -1,0 +1,37 @@
+.page {
+  @include screen;
+  @include scene-behind;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.hint {
+  color: var(--color-text-on-screen-soft);
+  font-size: 13px;
+  text-align: center;
+}
+
+.actions {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.toast {
+  position: absolute;
+  right: var(--space-1);
+  bottom: calc(100% + 124px);
+  width: 210px;
+}

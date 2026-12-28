@@ -1,0 +1,9 @@
+.page {
+  @include screen;
+
+  justify-content: center;
+}
+
+.retry {
+  margin-top: var(--space-8);
+}

@@ -1,0 +1,60 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: 14px;
+  text-align: center;
+  // сначала дать посмотреть, как зажигается ёлка
+  animation: rise 0.8s ease-out 2.6s both;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.prize {
+  font-weight: 500;
+}
+
+.wish {
+  color: var(--color-text-accent);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.links {
+  display: flex;
+  justify-content: space-between;
+}
+
+.note {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.code {
+  padding: var(--space-3);
+  border: 4px dashed var(--color-border-selected);
+  background: var(--color-bg-input);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+  // одно касание выделяет код целиком
+  user-select: all;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}

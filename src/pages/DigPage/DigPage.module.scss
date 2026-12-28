@@ -1,0 +1,14 @@
+.page {
+  @include screen;
+}
+
+.open {
+  margin-top: auto;
+  animation: appear 0.3s ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

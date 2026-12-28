@@ -1,0 +1,19 @@
+.panel {
+  @include pixel-frame(var(--color-bg-input), var(--color-bg-surface-shade));
+
+  position: relative;
+  padding: 40px var(--space-4) var(--space-5);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+
+  &::before {
+    position: absolute;
+    top: 10px;
+    right: 0;
+    left: 0;
+    height: 18px;
+    background: url('@/shared/assets/ui/knit.png') 50% 0 / auto 18px repeat-x;
+    image-rendering: pixelated;
+    content: '';
+  }
+}

@@ -1,0 +1,8 @@
+.page {
+  @include screen;
+  @include scene-behind;
+}
+
+.open {
+  margin-top: auto;
+}

@@ -1,0 +1,65 @@
+// Палитра -> семантика: в компонентах используем только семантические var(--color-…).
+
+:root {
+  // палитра
+  --night-900: #0d1236;
+  --night-800: #1d2866;
+  --night-600: #2f3f94;
+  --night-400: #6278d8;
+  --frost-200: #c3ccf5;
+  --snow: #ffffff;
+  --paper: #fbf6ea;
+  --paper-shade: #dccbb0;
+  --red-700: #9e1730;
+  --red-500: #d8283a;
+  --red-300: #ff6b62;
+  --gold: #ffd75e;
+  --gold-soft: #ffe6a0;
+  --gold-shade: #f4c45c;
+  --plum-900: #241028;
+  --plum-800: #2a1c3a;
+  --plum-500: #6a5a7a;
+  --plum-300: #cdbfdc;
+  --plum-100: #ece4f4;
+
+  // семантика
+  --color-bg-screen: var(--night-900);
+  --color-bg-surface: var(--paper);
+  --color-bg-surface-shade: var(--paper-shade);
+  --color-bg-input: var(--snow);
+  --color-bg-primary: var(--red-500);
+  --color-bg-primary-light: var(--red-300);
+  --color-bg-primary-dark: var(--red-700);
+  --color-bg-secondary: var(--night-600);
+  --color-bg-secondary-light: var(--night-400);
+  --color-bg-secondary-dark: var(--night-800);
+  --color-bg-selected: var(--gold-soft);
+  --color-bg-selected-shade: var(--gold-shade);
+  --color-border: var(--plum-900);
+  --color-border-muted: var(--plum-300);
+  --color-border-selected: var(--red-500);
+  --color-text-primary: var(--plum-800);
+  --color-text-secondary: var(--plum-500);
+  --color-text-accent: var(--red-700);
+  --color-text-on-screen: var(--snow);
+  --color-text-on-screen-soft: var(--frost-200);
+  --color-text-gold: var(--gold);
+
+  --font-text: 'Rubik', system-ui, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  // один пиксель рисунка: рамки и тени кратны ему
+  --pixel: 4px;
+
+  // шире экран не растягиваем: на компьютере ёлка стоит по центру
+  --screen-width: 480px;
+  // Telegram сам сообщает высоту своего окна
+  --screen-height: var(--tg-viewport-stable-height, 100dvh);
+}

@@ -1,0 +1,23 @@
+.toast {
+  @include pixel-frame(var(--color-bg-input), var(--color-bg-surface-shade));
+
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  text-align: center;
+  animation: slide-in 0.25s ease-out;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}

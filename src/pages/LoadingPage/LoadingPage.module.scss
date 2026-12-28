@@ -1,0 +1,6 @@
+.page {
+  @include screen;
+
+  align-items: center;
+  justify-content: center;
+}

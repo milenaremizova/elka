@@ -1,0 +1,36 @@
+.line {
+  @include pixel-frame(var(--color-bg-secondary-light), var(--color-bg-secondary-dark));
+
+  align-self: center;
+  padding: 9px var(--space-4) 11px;
+  background: var(--color-bg-secondary);
+  font-size: 14px;
+
+  .number {
+    font-size: 18px;
+  }
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cell {
+  @include pixel-frame(var(--color-bg-secondary-light), var(--color-bg-secondary-dark));
+
+  padding: 7px 0 10px;
+  background: var(--color-bg-secondary);
+  font-size: 13px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.number {
+  color: var(--color-text-gold);
+  font-size: 19px;
+  font-weight: 600;
+  // цифры одной ширины: плашка не дёргается каждую секунду
+  font-variant-numeric: tabular-nums;
+}

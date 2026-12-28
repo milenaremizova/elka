@@ -1,0 +1,1 @@
+export { HangPage } from './HangPage';
