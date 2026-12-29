@@ -7,6 +7,7 @@ import { openDatabase } from './database.ts';
 import { Raffle } from './raffle/Raffle.ts';
 import { readPrizes } from './raffle/readPrizes.ts';
 import { SqlitePrizeRepository } from './raffle/SqlitePrizeRepository.ts';
+import { InviteBot } from './telegram/InviteBot.ts';
 import type { SubscriptionChecker } from './telegram/SubscriptionChecker.ts';
 import { TelegramClient } from './telegram/TelegramClient.ts';
 import { TreeReader } from './tree/TreeReader.ts';
@@ -47,6 +48,12 @@ app.listen(config.port, host, () => {
 void checkTelegram();
 void runRaffle();
 setInterval(() => void runRaffle(), RAFFLE_CHECK_MS);
+
+// на своём компьютере бот молчит: иначе две копии отбирали бы друг у друга сообщения
+if (config.isProduction && config.appUrl) {
+  void new InviteBot(config.telegramApiUrl, botToken, config.appUrl).run();
+  console.log('бот отвечает в личке');
+}
 
 async function runRaffle(): Promise<void> {
   try {
