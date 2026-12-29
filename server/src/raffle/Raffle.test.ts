@@ -87,6 +87,22 @@ describe('Raffle', () => {
     assert.equal(winners().length, 10);
   });
 
+  it('после сбоя продолжает проверку, а не начинает заново', async () => {
+    const asked: number[] = [];
+    const { raffle } = setup(5, {
+      isSubscribed: async (id) => {
+        asked.push(id);
+        if (asked.length === 3) throw new Error('Telegram не отвечает');
+        return true;
+      },
+    });
+
+    await assert.rejects(raffle.run(LIGHT_AT));
+    await raffle.run(LIGHT_AT);
+
+    assert.deepEqual(asked, [1, 2, 3, 3, 4, 5]);
+  });
+
   it('у каждого есть шанс: побеждают не только первые', async () => {
     const wins = new Set<number>();
     for (let i = 0; i < 40; i++) {
