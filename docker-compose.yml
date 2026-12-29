@@ -11,6 +11,8 @@ services:
     environment:
       PORT: 8080
       TRUST_PROXY: 1
+      # эту ссылку бот присылает в личке
+      APP_URL: ${VITE_APP_URL}
     volumes:
       - elka-data:/data
       - ./server/data/prizes.json:/data/prizes.json:ro

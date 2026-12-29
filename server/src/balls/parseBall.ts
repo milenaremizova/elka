@@ -17,7 +17,21 @@ export function parseBall(body: unknown): BallDraft | null {
   return draft;
 }
 
-/** Переносы строк и невидимые управляющие символы превращаем в пробел. */
+// невидимые символы: ими можно повесить «пустой» шар или развернуть текст задом наперёд
+const INVISIBLE =
+  /[\u00AD\u115F\u1160\u200B\u200E\u200F\u202A-\u202E\u2060-\u206F\u2800\u3164\uFEFF\uFFA0]/gu;
+// значки над буквой: больше двух подряд налезают на соседние строки
+const EXTRA_MARKS = /(\p{M}{2})\p{M}+/gu;
+const HAS_VISIBLE = /[^\p{Cf}\p{M}\s]/u;
+
+/** Переносы строк превращаем в пробел, невидимые символы убираем. */
 function clean(value: unknown): string {
-  return typeof value === 'string' ? value.replace(/[\p{Cc}\s]+/gu, ' ').trim() : '';
+  if (typeof value !== 'string') return '';
+
+  const text = value
+    .replace(INVISIBLE, '')
+    .replace(EXTRA_MARKS, '$1')
+    .replace(/[\p{Cc}\s]+/gu, ' ')
+    .trim();
+  return HAS_VISIBLE.test(text) ? text : '';
 }

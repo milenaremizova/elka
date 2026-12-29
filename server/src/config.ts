@@ -20,6 +20,8 @@ export interface Config {
   clientDir: string;
   /** Ссылка на набор стикеров, который получает каждый, кто повесил шар. */
   stickersUrl: string | null;
+  /** Ссылка на мини-аппу: её бот присылает в личке. */
+  appUrl: string | null;
 }
 
 export function readConfig(env: NodeJS.ProcessEnv = process.env): Config {
@@ -40,5 +42,6 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): Config {
     prizesFile: path.join(dataDir, 'prizes.json'),
     clientDir: env.CLIENT_DIR ?? path.join(SERVER_DIR, '../dist'),
     stickersUrl: env.STICKERS_URL || null,
+    appUrl: env.APP_URL || null,
   };
 }
