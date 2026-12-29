@@ -3,8 +3,17 @@
   @include scene-behind;
 }
 
-.result {
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
   margin-top: auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
 }
 
 .waiting {

@@ -10,36 +10,43 @@ import styles from './ResultCard.module.scss';
 
 interface Props {
   result: RaffleResult;
+  /** Сначала дать посмотреть, как зажигается ёлка. */
+  isDelayed: boolean;
   onRead: () => void;
-  onOpenGift: () => void;
+  onClose: () => void;
 }
 
 /** Итог розыгрыша: приз или новогоднее пожелание. */
-export function ResultCard({ result, onRead, onOpenGift }: Props) {
-  if (result.kind === 'prize') {
-    return (
-      <Panel className={styles.card}>
-        <h2 className={styles.title}>тебе выпал приз!</h2>
-        <p className={styles.prize}>{result.title}</p>
-        <Secret secret={result.secret} />
-        <div className={styles.links}>
-          <TextButton onClick={onRead}>читать пожелания</TextButton>
-          <TextButton onClick={onOpenGift}>мой подарок</TextButton>
-        </div>
-      </Panel>
-    );
-  }
+export function ResultCard({ result, isDelayed, onRead, onClose }: Props) {
+  const delayed = isDelayed ? styles.delayed : '';
 
   return (
-    <Panel className={styles.card}>
-      <h2 className={styles.title}>тебе пожелание!</h2>
-      <p className={styles.wish}>{result.text}</p>
-      <p className={styles.note}>призы разлетелись, а это только для тебя</p>
-      <Button icon="letter" onClick={onRead}>
-        Читать пожелания
-      </Button>
-      <TextButton onClick={onOpenGift}>мой подарок</TextButton>
-    </Panel>
+    <>
+      {/* клик мимо карточки закрывает её; для клавиатуры есть крестик */}
+      <div className={`${styles.outside} ${delayed}`} onClick={onClose} />
+      <Panel className={`${styles.card} ${delayed}`}>
+        <button type="button" className={styles.close} aria-label="Закрыть" onClick={onClose}>
+          ×
+        </button>
+        {result.kind === 'prize' ? (
+          <>
+            <h2 className={styles.title}>тебе выпал приз!</h2>
+            <p className={styles.prize}>{result.title}</p>
+            <Secret secret={result.secret} />
+            <TextButton onClick={onRead}>читать пожелания</TextButton>
+          </>
+        ) : (
+          <>
+            <h2 className={styles.title}>тебе пожелание!</h2>
+            <p className={styles.wish}>{result.text}</p>
+            <p className={styles.note}>призы разлетелись, а это только для тебя</p>
+            <Button icon="letter" onClick={onRead}>
+              Читать пожелания
+            </Button>
+          </>
+        )}
+      </Panel>
+    </>
   );
 }
 
