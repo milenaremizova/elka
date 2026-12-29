@@ -16,6 +16,8 @@ export class Raffle {
   private readonly rules: RaffleRules;
   private readonly shuffleFn: ShuffleFn;
   private isRunning = false;
+  /** Кого уже проверили: после сбоя продолжаем с того же места, а не с начала. */
+  private readonly checked = new Map<number, boolean>();
 
   constructor(
     balls: BallRepository,
@@ -53,7 +55,10 @@ export class Raffle {
     const participants: number[] = [];
     for (const userId of this.balls.userIds()) {
       if (userId === this.rules.ownerId) continue;
-      if (await this.subscriptions.isSubscribed(userId)) participants.push(userId);
+      const isSubscribed =
+        this.checked.get(userId) ?? (await this.subscriptions.isSubscribed(userId));
+      this.checked.set(userId, isSubscribed);
+      if (isSubscribed) participants.push(userId);
     }
     return participants;
   }
