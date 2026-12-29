@@ -4,8 +4,36 @@
   gap: var(--space-3);
   padding-bottom: 14px;
   text-align: center;
-  // сначала дать посмотреть, как зажигается ёлка
-  animation: rise 0.8s ease-out 2.6s both;
+  animation: rise 0.3s ease-out;
+
+  &.delayed {
+    animation: rise 0.8s ease-out 2.6s both;
+  }
+}
+
+.outside {
+  position: fixed;
+  inset: 0;
+
+  // пока карточки не видно, клики достаются ёлке
+  &.delayed {
+    animation: show 0s 2.6s both;
+  }
+}
+
+.close {
+  position: absolute;
+  z-index: 1;
+  top: 30px;
+  right: var(--space-2);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .title {
@@ -22,11 +50,6 @@
   color: var(--color-text-accent);
   font-size: 19px;
   font-weight: 500;
-}
-
-.links {
-  display: flex;
-  justify-content: space-between;
 }
 
 .note {
@@ -49,12 +72,21 @@
 @keyframes rise {
   from {
     opacity: 0;
+    visibility: hidden;
     transform: translateY(40px);
   }
 }
 
+@keyframes show {
+  from {
+    visibility: hidden;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .card {
+  .card,
+  .card.delayed,
+  .outside.delayed {
     animation: none;
   }
 }

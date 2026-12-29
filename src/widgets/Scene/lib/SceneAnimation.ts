@@ -16,7 +16,7 @@ import { createStars, drawStars } from './stars';
 
 /** Сцена считается в кадрах: 60 в секунду на любом экране. */
 const TICK_MS = 1000 / 60;
-/** Кадр, который показываем вместо анимации, если человек их отключил. */
+/** Кадр, где ёлка уже горит: его показываем, если анимации отключены или зажжение уже видели. */
 const STILL_TICK = 400;
 
 // зажжение: сначала снизу вверх бегут огоньки, потом вспыхивает звезда и начинается салют
@@ -51,7 +51,12 @@ export class SceneAnimation {
   private lastTime = 0;
   private frameId = 0;
 
-  constructor(canvas: HTMLCanvasElement, images: SceneImages, mode: SceneMode) {
+  constructor(
+    canvas: HTMLCanvasElement,
+    images: SceneImages,
+    mode: SceneMode,
+    isAlreadyLit = false,
+  ) {
     const context = canvas.getContext('2d');
     if (context === null) throw new Error('Браузер не умеет рисовать на canvas');
 
@@ -61,7 +66,7 @@ export class SceneAnimation {
     this.mode = mode;
     this.painter = new Painter(context, images.sprites);
     this.stars = createStars(mode);
-    if (this.isStill) this.tick = STILL_TICK;
+    if (this.isStill || isAlreadyLit) this.tick = STILL_TICK;
   }
 
   setBalls(balls: Ball[], mySlot: number | null): void {

@@ -12,6 +12,8 @@ const NO_BALLS: Ball[] = [];
 
 interface Props {
   mode: SceneMode;
+  /** Для mode="lit": ёлка уже горит, зажжение и салют не показываем. */
+  isAlreadyLit?: boolean;
   balls?: Ball[];
   mySlot?: number | null;
   onBallClick?: (slot: number) => void;
@@ -19,7 +21,14 @@ interface Props {
 }
 
 /** Живая картинка на весь экран: ёлка, такса, снег. Содержимое страницы лежит поверх неё. */
-export function Scene({ mode, balls = NO_BALLS, mySlot = null, onBallClick, onDogClick }: Props) {
+export function Scene({
+  mode,
+  isAlreadyLit = false,
+  balls = NO_BALLS,
+  mySlot = null,
+  onBallClick,
+  onDogClick,
+}: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [scene, setScene] = useState<SceneAnimation | null>(null);
 
@@ -37,7 +46,7 @@ export function Scene({ mode, balls = NO_BALLS, mySlot = null, onBallClick, onDo
     loadSceneImages()
       .then((images) => {
         if (cancelled) return;
-        animation = new SceneAnimation(canvas, images, mode);
+        animation = new SceneAnimation(canvas, images, mode, isAlreadyLit);
         observer.observe(box);
         animation.start();
         setScene(animation);
@@ -49,7 +58,7 @@ export function Scene({ mode, balls = NO_BALLS, mySlot = null, onBallClick, onDo
       observer.disconnect();
       animation?.stop();
     };
-  }, [mode]);
+  }, [mode, isAlreadyLit]);
 
   useEffect(() => {
     scene?.setBalls(balls, mySlot);
